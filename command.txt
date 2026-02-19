@@ -1,0 +1,60 @@
+//ใช้ตรวจสอบเวอร์ชั่นของ docker
+docker -v 
+
+//ใช้คำสั่งตรวจสอบ docker ว่าสามารถทำงานได้อย่างถูฏต้องหรือไม่ 
+docker run hello-world
+
+//ใช้คำสั่งตรวจสอบ container ที่กำลังทำงานอยู่ในระบบของคุณ
+docker ps --all
+docker ps //ที่ทำงานอยู่เท่านั้น    
+
+//ใช้คำสั่งตรวจสอบ images ที่อยู่ในระบบของคุณ
+docker images
+
+docker run busybox
+docker run busybox ping google.com
+
+//ใช้คำสั่งเพื่อหยุด container ที่กำลังทำงานอยู่
+docker stop <CONTAINER ID>
+
+//ใช้คำสั่งดึง image จาก Docker Hub มาไว้ในเครื่องของคุณ
+docker pull <image name>
+
+//ใช้คำสั่งสร้าง container ใหม่จาก image
+docker create <image name>
+//ใช้คำสั่งเพื่อ run container ที่สร้างขึ้นมา
+docker start <CONTAINER ID>
+
+//ลบ container ที่ไม่ต้องการออกจากระบบ
+docker rm <CONTAINER ID>
+
+//ลบทุกอย่าง แต่ก็ยังไม่ลบเธอออกจากใจ
+docker system prune
+
+//ใช้คำสั่งเพื่อรัน nginx container ซึ่งเป็น web server ที่ได้รับความนิยมมาก
+docker run nginx
+
+//ใช้คำสั่งเพื่อเข้าไปในเซลล์ของ container ที่กำลังทำงานอยู่
+docker exec -it <CONTAINER ID> sh
+
+docker exec -it <CONTAINER ID> bash
+
+ped
+cd
+ls 
+cat 
+exit
+
+//80 หน้า ผ่าน browser 80 หลัง ผ่าน container
+//port ชน เปลี่ยน port ด้านหน้า
+docker run -p 80:80 nginx
+//run แบบ ไม่ค้าง
+docker run -d -p 9000:80 nginx
+
+docker image inspect nginx
+
+docker pull wordpress
+docker pull mysql:5.7
+docker pull phpmyadmin/phpmyadmin
+
+docker network create 
