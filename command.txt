@@ -1,0 +1,101 @@
+//ใช้ตรวจสอบเวอร์ชั่นของ docker
+docker -v 
+
+//ใช้คำสั่งตรวจสอบ docker ว่าสามารถทำงานได้อย่างถูฏต้องหรือไม่ 
+docker run hello-world
+
+//ใช้คำสั่งตรวจสอบ container ที่กำลังทำงานอยู่ในระบบของคุณ
+docker ps --all
+docker ps //ที่ทำงานอยู่เท่านั้น    
+
+//ใช้คำสั่งตรวจสอบ images ที่อยู่ในระบบของคุณ
+docker images
+
+docker run busybox
+docker run busybox ping google.com
+
+//ใช้คำสั่งเพื่อหยุด container ที่กำลังทำงานอยู่
+docker stop <CONTAINER ID>
+
+//ใช้คำสั่งดึง image จาก Docker Hub มาไว้ในเครื่องของคุณ
+docker pull <image name>
+
+//ใช้คำสั่งสร้าง container ใหม่จาก image
+docker create <image name>
+//ใช้คำสั่งเพื่อ run container ที่สร้างขึ้นมา
+docker start <CONTAINER ID>
+
+//ลบ container ที่ไม่ต้องการออกจากระบบ
+docker rm <CONTAINER ID>
+
+//ลบทุกอย่าง แต่ก็ยังไม่ลบเธอออกจากใจ
+docker system prune
+
+//ใช้คำสั่งเพื่อรัน nginx container ซึ่งเป็น web server ที่ได้รับความนิยมมาก
+docker run nginx
+
+//ใช้คำสั่งเพื่อเข้าไปในเซลล์ของ container ที่กำลังทำงานอยู่
+docker exec -it <CONTAINER ID> sh
+
+docker exec -it <CONTAINER ID> bash
+
+ped
+cd
+ls 
+cat 
+exit
+
+//80 หน้า ผ่าน browser 80 หลัง ผ่าน container
+//port ชน เปลี่ยน port ด้านหน้า
+docker run -p 80:80 nginx
+//run แบบ ไม่ค้าง
+docker run -d -p 9000:80 nginx
+
+docker image inspect nginx
+
+docker pull wordpress
+docker pull mysql:5.7
+docker pull phpmyadmin/phpmyadmin
+
+docker network create wordpress
+docker network ls
+
+docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress -d mysql:5.7
+docker run --name pma --network wordpress -p 8888:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+docker run -d --name wordpress --network wordpress -p 888:80 -e WORDPRESS_DB_HOST=mysql -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress_db wordpress
+
+docker network connect wordpress mysql
+docker network connect wordpress pma
+
+//show network
+docker network inspect wordpress
+docker network create 
+
+แบบที่ 1
+docker exec -it sh
+
+แบบที่ 2 volume
+//ใช้คำสั่งเพื่อแสดงรายการ volume ที่มีอยู่ในระบบของคุณ
+docker volume ls
+
+//ใช้คำสั่งเพื่อสร้าง volume ใหม่ในระบบของคุณ <VOLUME NAME>
+docker volume create wp_volume
+docker network create wordpress02
+ocker volume create mysql_volume
+
+//ใช้คำสั่งเพื่อลบ volume ที่ไม่ต้องการออกจากระบบของคุณ <VOLUME NAME>
+docker volume rm wp_volume
+
+//ที่อยู่ volume "/var/lib/mysql"
+docker container inspect wordpress
+
+docker run -d --name mysql02 --network wordpress02 -v mysql_volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress02_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress02 --network wordpress02 -v wp_volume:/var/www/html -e WORDPRESS_DB_HOST=mysql02 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress02_db -p 889:80 wordpress
+docker run --name pma02 --network wordpress02 -p 8889:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+
+แบบที่ 3 bindmount
+docker network create wordpress03
+docker run -d --name mysql03 --network wordpress03 -v D:\docker101\mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress03_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress03 --network wordpress03 -v D:\docker101\wp:/var/www/html -e WORDPRESS_DB_HOST=mysql03 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress03_db -p 890:80 wordpress
+docker run --name pma03 --network wordpress03 -p 8890:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+
